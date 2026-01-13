@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="card">
+  <h2>Welcome Back 👋</h2>
+
+  <% if (typeof error !== "undefined") { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+  <form method="POST" action="/api/auth/login">
+    <input name="email" placeholder="Email" required />
+    <input name="password" type="password" placeholder="Password" required />
+    <button>Login</button>
+  </form>
+
+  <a href="/register">Create new account</a>
+</div>
+
+</body>
+</html>

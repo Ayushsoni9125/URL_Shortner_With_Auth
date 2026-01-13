@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="card dashboard">
+  <h2>🔗 URL Shortener</h2>
+
+  <form method="POST" action="/url/shorten">
+    <input name="originalUrl" placeholder="Paste full URL (https://...)" required />
+    <button>Shorten URL</button>
+  </form>
+
+  <div class="url-list">
+    <% urls.forEach(url => { %>
+      <div class="url-card">
+        <a href="/url/<%= url.shortCode %>" target="_blank">
+          /url/<%= url.shortCode %>
+        </a>
+        <button class="copy-btn" onclick="copyText('<%= url.shortCode %>')">
+          Copy
+        </button>
+      </div>
+    <% }) %>
+  </div>
+
+  <form method="POST" action="/api/auth/logout">
+    <button class="logout">Logout</button>
+  </form>
+</div>
+
+<script>
+function copyText(code) {
+  const fullUrl = window.location.origin + "/url/" + code;
+  navigator.clipboard.writeText(fullUrl);
+  alert("Copied: " + fullUrl);
+}
+</script>
+
+</body>
+</html>
